@@ -1,0 +1,363 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Arial', sans-serif;
+}
+
+.asteroid-clicker-wrapper {
+  width: 100%;
+  height: 100vh;
+  /* background-image: url('/images/asteroid-clicker/asteroid-clicker-background3.png'); */
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.asteroid-clicker-background-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+.asteroid-clicker-top-side {
+  max-width: 1400px;
+  width: 90%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 40px 0;
+  color: lightblue;
+  font-weight: bold;
+}
+
+.asteroid-clicker-top-left-side,
+.asteroid-clicker-top-right-side {
+  display: flex;
+  flex-direction: row;
+  column-gap: clamp(20px, 5vw, 40px);
+  font-size: clamp(11px, 2vw, 24px);
+}
+
+.asteroid-clicker-top-left-side,
+.asteroid-clicker-top-right-side {
+  padding: clamp(10px, 2vw, 20px) clamp(12px, 2vw, 40px);
+  background: rgba(7, 16, 40, 0.75);
+  border: 2px solid rgba(73, 134, 255, 0.35);
+  clip-path: polygon(12px 0,
+      calc(100% - 12px) 0,
+      100% 50%,
+      calc(100% - 12px) 100%,
+      12px 100%,
+      0 50%);
+  box-shadow:
+    0 0 15px rgba(0, 120, 255, 0.2),
+    inset 0 0 10px rgba(0, 120, 255, 0.15);
+}
+
+
+.asteroid-clicker-bottom-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  row-gap: clamp(10px, 5vw, 30px);
+  max-width: 1400px;
+  width: 90%;
+  padding: 40px 0;
+}
+
+.asteroid-clicker-bottom-side-buttons {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  column-gap: clamp(20px, 5vw, 40px);
+}
+
+.asteroid-clicker-bottom-side-button {
+  padding: clamp(10px, 2vw, 20px) clamp(12px, 2vw, 40px);
+  background: rgba(7, 16, 40, 0.75);
+  border: 2px solid rgba(73, 134, 255, 0.35);
+  clip-path: polygon(12px 0,
+      calc(100% - 12px) 0,
+      100% 50%,
+      calc(100% - 12px) 100%,
+      12px 100%,
+      0 50%);
+  box-shadow:
+    0 0 15px rgba(0, 120, 255, 0.2),
+    inset 0 0 10px rgba(0, 120, 255, 0.15);
+  cursor: pointer;
+  color: white;
+  font-weight: bold;
+  font-size: clamp(11px, 2vw, 24px);
+}
+
+.asteroid-clicker-bottom-side-button:hover {
+  background: rgba(7, 16, 40, 0.85);
+  border-color: rgba(73, 134, 255, 0.5);
+  box-shadow:
+    0 0 20px rgba(0, 120, 255, 0.3),
+    inset 0 0 15px rgba(0, 120, 255, 0.25);
+}
+
+.asteroid-clicker-logo {
+  width: clamp(300px, 60vw, 800px);
+  height: auto;
+}
+
+.asteroid-clicker-start-button {
+  position: relative;
+  padding: clamp(10px, 2vw, 14px) clamp(20px, 2vw, 60px);
+  border: none;
+  cursor: pointer;
+  color: white;
+  font-weight: 900;
+  font-size: clamp(18px, 3vw, 38px);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: linear-gradient(180deg,
+      #0d2a66 0%,
+      #071a44 50%,
+      #04122e 100%);
+  clip-path: polygon(18px 0,
+      calc(100% - 18px) 0,
+      100% 18px,
+      100% calc(100% - 18px),
+      calc(100% - 18px) 100%,
+      18px 100%,
+      0 calc(100% - 18px),
+      0 18px);
+  box-shadow:
+    0 0 8px rgba(0, 225, 255, 0.6),
+    0 0 20px rgba(0, 225, 255, 0.4),
+    inset 0 0 12px rgba(0, 180, 255, 0.25);
+}
+
+.asteroid-clicker-start-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  clip-path: inherit;
+  border: 2px solid #4de7ff;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.asteroid-clicker-start-button::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 20px;
+  right: 20px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+}
+
+.asteroid-clicker-start-button:hover {
+  transform: scale(1.03);
+  box-shadow:
+    0 0 12px rgba(0, 225, 255, 0.9),
+    0 0 28px rgba(0, 225, 255, 0.6),
+    inset 0 0 18px rgba(0, 180, 255, 0.35);
+}
+
+.asteroid-clicker-middle-side {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(clamp(20px, 8vw, clamp(40px, 4vw, 80px)), 1fr));
+  gap: 0px;
+  width: 72%;
+}
+
+.asteroid-clicker-cell {
+  aspect-ratio: 1 / 1;
+  /* border: 1px solid grey; */
+  position: relative;
+  overflow: hidden;
+}
+
+.asteroid-clicker-cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  cursor: pointer;
+}
+
+
+.asteroid-clicker-bottom-side-time-periods-side {
+  color: white;
+  width: 100%;
+  max-width: 1400px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  font-size: clamp(11px, 2vw, 24px);
+  align-items: center;
+}
+
+.asteroid-clicker-time-changer-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  column-gap: clamp(10px, 2vw, 20px);
+}
+
+.asteroid-clicker-second-button {
+  padding: clamp(4px, 2vw, 10px) clamp(12px, 2vw, 20px);
+  background: rgba(7, 16, 40, 0.75);
+  border: 2px solid rgba(73, 134, 255, 0.35);
+  clip-path: polygon(12px 0,
+      calc(100% - 12px) 0,
+      100% 50%,
+      calc(100% - 12px) 100%,
+      12px 100%,
+      0 50%);
+  box-shadow:
+    0 0 15px rgba(0, 120, 255, 0.2),
+    inset 0 0 10px rgba(0, 120, 255, 0.15);
+  cursor: pointer;
+  color: white;
+  font-weight: bold;
+  font-size: clamp(11px, 2vw, 24px);
+}
+
+.asteroid-clicker-second-button:hover {
+  background: rgba(7, 16, 40, 0.85);
+  border-color: rgba(73, 134, 255, 0.5);
+  box-shadow:
+    0 0 20px rgba(0, 120, 255, 0.3),
+    inset 0 0 15px rgba(0, 120, 255, 0.25);
+}
+
+.asteroid-clicker-website-song-toggler {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  padding: clamp(4px, 2vw, 10px) clamp(12px, 2vw, 20px);
+  background: rgba(7, 16, 40, 0.75);
+  border: 2px solid rgba(73, 134, 255, 0.35);
+  clip-path: polygon(12px 0,
+      calc(100% - 12px) 0,
+      100% 50%,
+      calc(100% - 12px) 100%,
+      12px 100%,
+      0 50%);
+  box-shadow:
+    0 0 15px rgba(0, 120, 255, 0.2),
+    inset 0 0 10px rgba(0, 120, 255, 0.15);
+  cursor: pointer;
+  color: white;
+  font-weight: bold;
+  font-size: clamp(11px, 2vw, 24px);
+}
+
+.asteroid-clicker-website-song-toggler:hover {
+  background: rgba(7, 16, 40, 0.85);
+  border-color: rgba(73, 134, 255, 0.5);
+  box-shadow:
+    0 0 20px rgba(0, 120, 255, 0.3),
+    inset 0 0 15px rgba(0, 120, 255, 0.25);
+}
+
+.asteroid-clicker-website-video-toggler {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  padding: clamp(4px, 2vw, 10px) clamp(12px, 2vw, 20px);
+  background: rgba(7, 16, 40, 0.75);
+  border: 2px solid rgba(73, 134, 255, 0.35);
+  clip-path: polygon(12px 0,
+      calc(100% - 12px) 0,
+      100% 50%,
+      calc(100% - 12px) 100%,
+      12px 100%,
+      0 50%);
+  box-shadow:
+    0 0 15px rgba(0, 120, 255, 0.2),
+    inset 0 0 10px rgba(0, 120, 255, 0.15);
+  cursor: pointer;
+  color: white;
+  font-weight: bold;
+  font-size: clamp(11px, 2vw, 24px);
+}
+
+.asteroid-clicker-website-video-toggler:hover {
+  background: rgba(7, 16, 40, 0.85);
+  border-color: rgba(73, 134, 255, 0.5);
+  box-shadow:
+    0 0 20px rgba(0, 120, 255, 0.3),
+    inset 0 0 15px rgba(0, 120, 255, 0.25);
+}
+
+
+
+
+.asteroid-clicker-game-over-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.asteroid-clicker-game-over-container {
+  width: clamp(300px, 80vw, 600px);
+  max-width: 70%;
+  padding: clamp(20px, 5vw, 40px);
+  border: 2px solid #2da8ff;
+  border-radius: 20px;
+  background: rgba(0, 10, 40, 0.95);
+  box-shadow: 0 0 30px rgba(45, 168, 255, 0.6);
+  text-align: center;
+  color: white;
+}
+
+.asteroid-clicker-game-over-container h1 {
+  font-size: clamp(24px, 5vw, 48px);
+  margin-bottom: 30px;
+  color: white;
+  text-shadow: 0 0 20px #2da8ff;
+}
+
+.asteroid-clicker-game-over-stats {
+  display: grid;
+  gap: 18px;
+  margin-bottom: clamp(20px, 5vw, 40px);
+  font-size: clamp(14px, 3vw, 28px);
+}
+
+.asteroid-clicker-game-over-stats span {
+  color: gold;
+}
+
+.asteroid-clicker-game-over-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.asteroid-clicker-game-over-buttons button {
+  padding: clamp(10px, 2vw, 20px) clamp(20px, 4vw, 60px);
+  font-size: clamp(14px, 3vw, 28px);
+  border: 2px solid #2da8ff;
+  background: #001a4d;
+  color: white;
+  cursor: pointer;
+  border-radius: 12px;
+}
+
+.asteroid-clicker-game-over-buttons button:hover {
+  background: #00264d;
+  box-shadow: 0 0 15px #2da8ff;
+}
